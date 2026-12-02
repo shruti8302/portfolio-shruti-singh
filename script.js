@@ -24,23 +24,6 @@
   }
   $('.theme-toggle').addEventListener('click', toggleTheme);
 
-  /* ---------- Toast ---------- */
-  var toastEl = $('.toast'), toastTimer;
-  function toast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
-  }
-  function copyEmail() {
-    var done = function () { toast('Email copied. Talk soon! ✉️'); };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(EMAIL).then(done, function () { location.href = 'mailto:' + EMAIL; });
-    } else {
-      location.href = 'mailto:' + EMAIL;
-    }
-  }
-  $$('.copy-email').forEach(function (b) { b.addEventListener('click', copyEmail); });
 
   /* ---------- Footer year ---------- */
   $('#year').textContent = String(new Date().getFullYear());
@@ -420,7 +403,7 @@
           ['', '  skills       my toolkit'],
           ['', '  experience   where I\'ve worked'],
           ['', '  contact      how to reach me'],
-          ['', '  email        copy my email'],
+          ['', '  email        send me an email'],
           ['', '  linkedin     open LinkedIn'],
           ['', '  github       open GitHub'],
           ['', '  theme        toggle light/dark'],
@@ -452,9 +435,9 @@
           ['', '2022–2023  Developer Intern @ OpenGenus'], ['', '2019–2023  B.Tech Electronics @ MITS Gwalior']];
       },
       contact: function () {
-        return [['', 'email     ' + EMAIL], ['', 'linkedin  linkedin.com/in/shr83'], ['', 'github    github.com/shruti8302'], ['t-dim', 'tip: type "email" to copy it']];
+        return [['', 'email     ' + EMAIL], ['', 'linkedin  linkedin.com/in/shr83'], ['', 'github    github.com/shruti8302'], ['t-dim', 'tip: type "email" to write to me']];
       },
-      email: function () { copyEmail(); return [['t-acc', '✓ copied ' + EMAIL]]; },
+      email: function () { location.href = 'mailto:' + EMAIL; return [['t-acc', '✓ opening your mail app…']]; },
       linkedin: function () { window.open('https://www.linkedin.com/in/shr83', '_blank', 'noopener'); return [['t-dim', 'opening LinkedIn…']]; },
       github: function () { window.open('https://github.com/shruti8302', '_blank', 'noopener'); return [['t-dim', 'opening GitHub…']]; },
       theme: function () { return [['t-dim', 'switched to ' + toggleTheme() + ' mode']]; },
