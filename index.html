@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shruti Singh · Backend & AI Engineer</title>
+  <meta name="description" content="Shruti Singh is a Backend & AI Engineer in Bengaluru who builds production LLM agents, RAG pipelines and secure multi-tenant backends with Python, FastAPI, LangGraph, pgvector and Spring Boot.">
+  <meta name="author" content="Shruti Singh">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shruti Singh · Backend & AI Engineer">
+  <meta property="og:description" content="I build AI agents that know when to ask for permission.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Shruti Singh, back to top">
+        <span class="brand-mark" aria-hidden="true">SS</span>
+        <span class="brand-name">shruti<span>.singh</span></span>
+      </a>
+      <nav class="menu" id="menu" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn term-open" type="button" aria-label="Open terminal" title="Open terminal (press `)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 18h8"/></svg>
+        </button>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hello reveal">Hi, I'm Shruti <span class="wave" aria-hidden="true">👋</span></p>
+          <p class="typer reveal" aria-label="Backend engineer, AI agent builder, RAG plumber, technical writer">
+            <span class="prompt">~$</span> <span class="typer-text" aria-hidden="true">backend engineer</span><span class="caret" aria-hidden="true"></span>
+          </p>
+          <h1 class="reveal">
+            I build AI agents that know when to
+            <span class="scribble">ask for permission.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 C 60 5, 120 22, 180 11 S 270 6, 297 14"/></svg></span>
+          </h1>
+          <p class="lede reveal">
+            Backend &amp; AI engineer, 3.5 years in. These days I'm at <b>Astreya</b>, making LLM agents,
+            RAG pipelines and secure multi-tenant backends behave themselves in production.
+          </p>
+          <div class="cta reveal">
+            <a class="btn btn-primary magnetic" href="#work">See what I've built <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost magnetic" href="#contact">Say hello</a>
+          </div>
+          <p class="status reveal"><span class="pulse-dot" aria-hidden="true"></span> Bengaluru, India · Python · FastAPI · LangGraph · Spring Boot</p>
+        </div>
+
+        <figure class="trace reveal" aria-labelledby="trace-cap">
+          <div class="trace-bar">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="trace-title">agent — live trace</span>
+            <button class="trace-replay" type="button" aria-label="Replay demo">↻ replay</button>
+          </div>
+          <ol class="trace-body"></ol>
+          <figcaption id="trace-cap"><b>Try it.</b> When the agent wants to change something, it waits for you. Illustrative demo, invented data.</figcaption>
+        </figure>
+      </div>
+      <a class="scroll-hint" href="#about" aria-label="Scroll to about"><span></span></a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-label="Technologies I work with">
+      <div class="marquee-track">
+        <ul>
+          <li>Python</li><li>FastAPI</li><li>LangGraph</li><li>LangChain</li><li>pgvector</li><li>PostgreSQL</li><li>MCP</li><li>A2A</li><li>Kafka</li><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>Java 17</li><li>Spring Boot</li><li>SSE</li><li>Vault</li><li>OpenAI</li><li>Gemini</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>Python</li><li>FastAPI</li><li>LangGraph</li><li>LangChain</li><li>pgvector</li><li>PostgreSQL</li><li>MCP</li><li>A2A</li><li>Kafka</li><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>Java 17</li><li>Spring Boot</li><li>SSE</li><li>Vault</li><li>OpenAI</li><li>Gemini</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section wrap" id="about" aria-labelledby="about-h">
+      <p class="kicker reveal"><span>01</span> about</p>
+      <h2 id="about-h" class="reveal">Getting an LLM to answer is easy.<br><span class="muted">Getting it to answer <em>correctly, safely, every time</em> is my job.</span></h2>
+
+      <div class="bento">
+        <article class="tile tile-story reveal">
+          <p>
+            I studied Electronics Engineering, got hooked on code while writing algorithm deep-dives,
+            and have spent the last 3.5 years on backends, first GenAI and search systems at
+            LTIMindtree, now agentic AI at Astreya.
+          </p>
+          <p>
+            I like the unglamorous parts: guardrails that live in code instead of a prompt, writes that are
+            atomic, and fixes that make a whole class of bugs disappear instead of patching them one by one.
+          </p>
+        </article>
+        <article class="tile tile-stat reveal">
+          <span class="big"><span class="count" data-to="3.5" data-decimals="1">3.5</span>+</span>
+          <span class="label">years shipping production backends</span>
+        </article>
+        <article class="tile tile-stat reveal">
+          <span class="big">~<span class="count" data-to="10">10</span>×</span>
+          <span class="label">less vector storage with parent-child chunking</span>
+        </article>
+        <article class="tile tile-fact reveal">
+          <span class="emoji" aria-hidden="true">🏆</span>
+          <span><b>Best Techie</b> &amp; <b>Best Performer</b><br>LTIMindtree, 2024</span>
+        </article>
+        <article class="tile tile-fact reveal">
+          <span class="emoji" aria-hidden="true">✍️</span>
+          <span><b>10+ DSA deep-dives</b><br>for a 50,000+ dev community</span>
+        </article>
+        <article class="tile tile-fact reveal">
+          <span class="emoji" aria-hidden="true">🧑‍🏫</span>
+          <span><b>Led a 40-person</b><br>engineering training batch</span>
+        </article>
+        <article class="tile tile-fact reveal">
+          <span class="emoji" aria-hidden="true">🌱</span>
+          <span><b>Open source</b><br>GSSoC '23 · SSoC '23</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section wrap" id="work" aria-labelledby="work-h">
+      <p class="kicker reveal"><span>02</span> selected work</p>
+      <h2 id="work-h" class="reveal">Things I've designed &amp; shipped</h2>
+      <p class="note reveal">Work projects are described by design and outcome. The code stays with my employers.</p>
+
+      <!-- 01 Agent -->
+      <article class="project reveal spot">
+        <div class="project-copy">
+          <span class="project-num">01 / agentic AI</span>
+          <h3>AI ticket-resolution agent</h3>
+          <p class="one-liner">An LLM agent that works IT tickets from start to finish and asks a human before touching anything risky.</p>
+          <ul class="points">
+            <li>Moves tickets through ITIL stages, <b>diagnose → fix → validate</b>, picking automations, specialist agents (A2A) and MCP tools as it goes.</li>
+            <li>Only low-risk steps run on their own, gated on risk and confidence. Every change waits for an engineer's sign-off. Guardrails are enforced in code.</li>
+            <li>Streams its reasoning live over SSE, with resume and replay when a connection drops.</li>
+            <li>PostgreSQL advisory locks serialise concurrent requests, which removed a whole class of duplicate-session bugs.</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>MCP</li><li>A2A</li><li>SSE</li><li>PostgreSQL</li></ul>
+        </div>
+        <div class="viz viz-agent" aria-hidden="true">
+          <div class="flow">
+            <div class="node n1"><span class="node-ic">🔍</span>diagnose</div>
+            <div class="gate"><span class="gate-ic">🔒</span><span class="gate-lbl">approval</span></div>
+            <div class="node n2"><span class="node-ic">🛠️</span>fix</div>
+            <div class="node n3"><span class="node-ic">✅</span>validate</div>
+            <span class="packet"></span>
+          </div>
+          <div class="viz-log">
+            <span class="l1">risk=low → auto-run</span>
+            <span class="l2">risk=medium → waiting for engineer…</span>
+            <span class="l3">approved ✓ → continue</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 RAG -->
+      <article class="project reveal spot flip">
+        <div class="project-copy">
+          <span class="project-num">02 / retrieval</span>
+          <h3>Documentation RAG agent</h3>
+          <p class="one-liner">Answers only from your docs, and shows you the exact passage it used.</p>
+          <ul class="points">
+            <li>Multi-tenant RAG agent grounded in uploaded documentation, with a citation on every answer.</li>
+            <li>A 9-stage retrieval pipeline over pgvector: similarity search, version filtering, deduplication, MMR, content-aware re-ranking and more.</li>
+            <li>Parent-child chunking cut vector storage by roughly <b>10×</b>.</li>
+            <li>Atomic re-indexing with rollback, so updating a doc never interrupts live answers.</li>
+          </ul>
+          <ul class="tags"><li>FastAPI</li><li>LangGraph</li><li>pgvector</li><li>Embeddings</li><li>MMR</li><li>Re-ranking</li></ul>
+        </div>
+        <div class="viz viz-rag" aria-hidden="true">
+          <p class="viz-q">“How do I rotate the API key in v3?”</p>
+          <ol class="funnel">
+            <li style="--w:100%"><span>similarity search</span></li>
+            <li style="--w:82%"><span>version filter</span></li>
+            <li style="--w:66%"><span>dedupe</span></li>
+            <li style="--w:50%"><span>MMR</span></li>
+            <li style="--w:36%"><span>re-rank</span></li>
+          </ol>
+          <p class="viz-cite"><span>[1]</span> admin-guide › keys › rotation ¶3</p>
+        </div>
+      </article>
+
+      <!-- 03 Secrets -->
+      <article class="project reveal spot">
+        <div class="project-copy">
+          <span class="project-num">03 / security</span>
+          <h3>Secrets management service</h3>
+          <p class="one-liner">Credential storage for platform services, where one tenant can never see another's secrets.</p>
+          <ul class="points">
+            <li>Java 17 / Spring Boot microservice on a Vault-compatible backend, secured with certificate-based mTLS, JWT and RBAC.</li>
+            <li>Per-tenant isolation built into the data model and the API.</li>
+            <li>Cached, auto-renewing auth sessions replaced a login on every request.</li>
+            <li>Failure-safe writes, plus batch APIs that report partial failures with clean, sanitised errors.</li>
+          </ul>
+          <ul class="tags"><li>Java 17</li><li>Spring Boot</li><li>Vault</li><li>mTLS</li><li>JWT / RBAC</li></ul>
+        </div>
+        <div class="viz viz-vault" aria-hidden="true">
+          <div class="svc">service · tenant A</div>
+          <div class="lanes">
+            <div class="lane ok"><span class="vault">🔐</span><span class="lane-lbl">tenant A</span><span class="req"></span></div>
+            <div class="lane deny"><span class="vault">🔐</span><span class="lane-lbl">tenant B</span><span class="req bad"></span><span class="x">✕ 403</span></div>
+            <div class="lane"><span class="vault">🔐</span><span class="lane-lbl">tenant C</span></div>
+          </div>
+          <div class="handshake"><span>mTLS</span> client cert ✓ · token ✓ · scope ✓</div>
+        </div>
+      </article>
+
+      <!-- 04 Text-to-SQL -->
+      <article class="project reveal spot flip">
+        <div class="project-copy">
+          <span class="project-num">04 / genai</span>
+          <h3>Text-to-SQL &amp; semantic search</h3>
+          <p class="one-liner">Ask your data a question in plain English and get a working query back.</p>
+          <ul class="points">
+            <li>A Text-to-SQL pipeline (LangChain + OpenAI) at <b>85%+</b> query-resolution accuracy.</li>
+            <li>A multi-tenant vector search engine on pgvector: <b>40%</b> faster retrieval, <b>30%</b> lower latency.</li>
+            <li>FastAPI services for LLM integration, tuned until query resolution time dropped by <b>25%</b>.</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>LangChain</li><li>OpenAI</li><li>pgvector</li><li>FastAPI</li></ul>
+          <p class="where">at LTIMindtree, 2023–2025</p>
+        </div>
+        <div class="viz viz-sql" aria-hidden="true">
+          <div class="sql-q"><span class="who">you</span><span class="sql-ask"></span></div>
+          <pre class="sql-out"><code></code></pre>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ PRINCIPLES ============ -->
+    <section class="section principles-wrap" aria-labelledby="pr-h">
+      <div class="wrap">
+        <p class="kicker reveal"><span>03</span> how I build</p>
+        <h2 id="pr-h" class="reveal">A few things I believe about<br>shipping AI to production</h2>
+        <div class="principles">
+          <article class="principle reveal spot"><span class="p-ic">🧱</span><h3>Guardrails live in code</h3><p>A prompt is a suggestion. What an agent may do is decided by code that can be tested.</p></article>
+          <article class="principle reveal spot"><span class="p-ic">🙋</span><h3>Humans approve the risky stuff</h3><p>Autonomy is earned step by step. Low-risk steps run on their own; changes wait for an engineer.</p></article>
+          <article class="principle reveal spot"><span class="p-ic">📎</span><h3>Show your source</h3><p>If the system can't point at the passage it used, it shouldn't answer.</p></article>
+          <article class="principle reveal spot"><span class="p-ic">⚛️</span><h3>Atomic or nothing</h3><p>Re-indexing, secret writes, session state: they either finish completely or roll back.</p></article>
+          <article class="principle reveal spot"><span class="p-ic">🐛</span><h3>Kill the bug class</h3><p>Change the design (locks, idempotency, clear ownership) so the race condition can't happen at all.</p></article>
+          <article class="principle reveal spot"><span class="p-ic">🔌</span><h3>Survive the disconnect</h3><p>Long agent runs resume and replay, so a dropped Wi-Fi connection loses nothing.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section wrap" id="experience" aria-labelledby="exp-h">
+      <p class="kicker reveal"><span>04</span> experience</p>
+      <h2 id="exp-h" class="reveal">Where I've been</h2>
+      <ol class="timeline">
+        <li class="reveal">
+          <span class="when">Oct 2025 → now</span>
+          <div class="what">
+            <h3>Software Engineer <span>@ Astreya</span></h3>
+            <p>Agentic AI services and secure backend infrastructure for a multi-tenant enterprise IT operations platform. Built the ticket-resolution agent, the documentation RAG agent and the secrets service.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="when">Jun 2023 → Sep 2025</span>
+          <div class="what">
+            <h3>Software Engineer <span>@ LTIMindtree</span></h3>
+            <p>Joined as a Graduate Engineering Trainee in Coimbatore, where I led a 40-person training batch, and moved into the Software Engineer role in Nov 2023. Built Text-to-SQL, multi-tenant vector search on pgvector, and FastAPI services for LLM integration. Named Best Techie (Sep '24) and Best Performer (Feb '24).</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="when">Dec 2022 → Apr 2023</span>
+          <div class="what">
+            <h3>Software Developer Intern <span>@ OpenGenus</span></h3>
+            <p>Wrote 10+ articles on C++ data structures and algorithms (merge sort, quick sort, arrays of vectors) and lifted reader engagement 25%.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="when">2019 → 2023</span>
+          <div class="what">
+            <h3>B.Tech, Electronics Engineering <span>@ MITS Gwalior</span></h3>
+            <p>CGPA 8.96 / 10. Open-source contributor at GirlScript Summer of Code and Social Summer of Code 2023, plus an apprenticeship at Codess.Cafe.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section wrap" id="skills" aria-labelledby="skills-h">
+      <p class="kicker reveal"><span>05</span> toolkit</p>
+      <h2 id="skills-h" class="reveal">What I reach for</h2>
+      <div class="skills">
+        <div class="skill-card reveal spot">
+          <h3><span>🤖</span> AI &amp; LLM systems</h3>
+          <ul><li>AI agents</li><li>LangGraph</li><li>LangChain</li><li>RAG</li><li>MCP</li><li>A2A</li><li>Tool calling</li><li>Guardrails</li><li>Human-in-the-loop</li><li>Embeddings</li><li>Vector search</li><li>Text-to-SQL</li><li>Prompt engineering</li><li>OpenAI</li><li>Gemini</li></ul>
+        </div>
+        <div class="skill-card reveal spot">
+          <h3><span>⚙️</span> Backend</h3>
+          <ul><li>FastAPI</li><li>Spring Boot</li><li>REST APIs</li><li>Microservices</li><li>Multi-tenancy</li><li>Kafka</li><li>SSE</li><li>Distributed systems</li></ul>
+        </div>
+        <div class="skill-card reveal spot">
+          <h3><span>🗄️</span> Data</h3>
+          <ul><li>PostgreSQL</li><li>pgvector</li><li>SQL</li><li>Semantic search</li></ul>
+        </div>
+        <div class="skill-card reveal spot">
+          <h3><span>🛡️</span> Infra &amp; security</h3>
+          <ul><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>CI/CD</li><li>Git</li><li>mTLS</li><li>JWT</li><li>RBAC</li><li>Vault</li></ul>
+        </div>
+        <div class="skill-card reveal spot">
+          <h3><span>💬</span> Languages</h3>
+          <ul><li>Python</li><li>Java</li><li>SQL</li><li>C++</li></ul>
+        </div>
+        <div class="skill-card reveal spot">
+          <h3><span>📜</span> Certifications</h3>
+          <ul><li>Generative AI Foundation</li><li>DSA using Python (NPTEL, IIT Madras)</li><li>Secure Software Development</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <p class="kicker reveal"><span>06</span> contact</p>
+        <h2 id="contact-h" class="reveal">Got an agent that needs<br>a solid backend? <span class="hl">Let's talk.</span></h2>
+        <p class="contact-sub reveal">Happy to chat about AI agents, RAG, backend architecture, or anything I've written here.</p>
+        <div class="contact-actions reveal">
+          <button class="btn btn-primary magnetic copy-email" type="button" data-email="shrutisingh8302@gmail.com">
+            <span class="copy-label">shrutisingh8302@gmail.com</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+          </button>
+          <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/shr83" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="btn btn-ghost magnetic" href="https://github.com/shruti8302" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>© <span id="year">2026</span> Shruti Singh</p>
+    <p class="egg">psst… press <kbd>`</kbd> or click <kbd>&gt;_</kbd> for a terminal</p>
+    <a href="#top">back to top ↑</a>
+  </footer>
+
+  <!-- ============ TERMINAL EASTER EGG ============ -->
+  <div class="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden>
+    <div class="term-win">
+      <div class="trace-bar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="trace-title">guest@shruti — zsh</span>
+        <button class="term-close" type="button" aria-label="Close terminal">esc</button>
+      </div>
+      <div class="term-out" aria-live="polite"></div>
+      <form class="term-line">
+        <label for="term-in" class="prompt">guest@shruti ~ %</label>
+        <input id="term-in" autocomplete="off" spellcheck="false" autocapitalize="off">
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
