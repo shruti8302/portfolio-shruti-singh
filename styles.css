@@ -117,7 +117,9 @@ body::after {
 }
 .nav.scrolled { border-bottom-color: var(--line); }
 .nav-inner { display: flex; align-items: center; gap: 20px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+.brand-mark { flex-shrink: 0; }
+.nav-actions { flex-shrink: 0; }
 .brand-mark {
   display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px;
   background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent); white-space: nowrap;
@@ -126,7 +128,7 @@ body::after {
   transition: transform .4s cubic-bezier(.3, 1.6, .5, 1);
 }
 .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); }
-.brand-name { font-family: var(--mono); font-size: .92rem; font-weight: 500; }
+.brand-name { font-family: var(--mono); font-size: .92rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand-name span { color: var(--muted); }
 
 .menu { display: flex; gap: 2px; margin-left: auto; }
@@ -254,10 +256,10 @@ h1 {
 .lights i:nth-child(1) { background: #ff5f57; }
 .lights i:nth-child(2) { background: #febc2e; }
 .lights i:nth-child(3) { background: #28c840; }
-.trace-title { flex: 1; text-align: center; }
-.trace-replay, .term-close { font: inherit; color: #c5c9d3; background: #171b24; border: 1px solid var(--term-line); border-radius: 7px; padding: 3px 10px; cursor: pointer; }
+.trace-title { flex: 1; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trace-replay, .term-close { flex-shrink: 0; white-space: nowrap; font: inherit; color: #c5c9d3; background: #171b24; border: 1px solid var(--term-line); border-radius: 7px; padding: 3px 10px; cursor: pointer; }
 .trace-replay:hover, .term-close:hover { border-color: #6ea8ff; color: #6ea8ff; }
-.trace-body { padding: 18px 18px 20px; font-family: var(--mono); font-size: .8rem; line-height: 1.8; min-height: 372px; overflow-x: auto; }
+.trace-body { padding: 18px 18px 20px; font-family: var(--mono); font-size: .8rem; line-height: 1.8; min-height: calc(27.2em + 38px); overflow-x: auto; } /* = height of the finished trace, so the window doesn't hop when the demo ends */
 .trace-body li { white-space: pre; animation: lineIn .25s ease both; }
 .trace-body .cmd { color: #e9ebf1; }
 .trace-body .stage { color: #86a8ff; margin-top: 6px; }
@@ -266,19 +268,22 @@ h1 {
 .trace-body .dim { color: #6b7387; }
 .trace-body .done { color: #5eead4; font-weight: 500; margin-top: 6px; }
 .trace-body .cursor::after { content: "▍"; color: #6ea8ff; animation: caret 1s steps(1) infinite; }
-.approve-row { display: flex; gap: 8px; align-items: center; margin: 6px 0 2px 2ch; white-space: normal !important; }
-.approve-row button { font: inherit; font-size: .76rem; padding: 4px 12px; border-radius: 7px; cursor: pointer; border: 1px solid; }
+.approve-row { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 8px 0 4px 2ch; white-space: normal !important; }
+.approve-row button { font: inherit; font-size: .76rem; line-height: 1.5; padding: 4px 12px; border-radius: 7px; cursor: pointer; border: 1px solid; white-space: nowrap; text-indent: 0; }
 .approve-row .yes { background: #3d7bff; color: #fff; border-color: #3d7bff; animation: nudge 1.4s ease-in-out infinite; }
 .approve-row .no { background: transparent; color: #c5c9d3; border-color: #2d3343; }
-.approve-row .hint { color: #6b7387; font-size: .72rem; }
+.approve-row .hint { color: #6b7387; font-size: .72rem; white-space: nowrap; }
 @keyframes nudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(61,123,255,.6); } 50% { box-shadow: 0 0 0 6px rgba(61,123,255,0); } }
 @keyframes lineIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
 .trace figcaption { padding: 12px 18px; border-top: 1px solid var(--term-line); font-size: .8rem; color: #7d8496; line-height: 1.5; }
 .trace figcaption b { color: #6ea8ff; font-weight: 500; }
 @media (max-width: 540px) {
   .trace { transform: none; }
-  .trace-body { font-size: .7rem; min-height: 410px; padding: 14px; }
+  .trace-bar { padding: 10px 12px; gap: 10px; }
+  /* em-based so the reserved space grows with the user's text size */
+  .trace-body { font-size: .7rem; min-height: calc(27.5em + 28px); padding: 14px; }
   .trace-body li { white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch; }
+  .trace-body li.approve-row { padding-left: 0; text-indent: 0; }
 }
 
 /* ---------- Marquee ---------- */
@@ -355,7 +360,10 @@ h2 em { font-style: normal; color: var(--accent-ink); }
   background: var(--card); border: 1px solid var(--line); border-radius: 24px;
   padding: clamp(22px, 3.5vw, 44px);
   transition: border-color .3s ease;
+  /* minmax(0, …) stops wide content (e.g. the SQL block) stretching the card past the screen */
+  grid-template-columns: minmax(0, 1fr);
 }
+.project > * { min-width: 0; }
 #work .note + .project { margin-top: 48px; }
 .project:hover { border-color: var(--line-2); }
 @media (min-width: 960px) {
@@ -423,8 +431,9 @@ h2 em { font-style: normal; color: var(--accent-ink); }
   88%, 96% { left: 87%; opacity: 1; }
   100% { left: 87%; opacity: 0; }
 }
-.viz-log { position: relative; height: 1.6em; text-align: center; color: var(--muted); }
-.viz-log span { position: absolute; inset: 0; opacity: 0; }
+/* lines are stacked in one grid cell, so the box is as tall as the longest (wrapped) line */
+.viz-log { display: grid; text-align: center; color: var(--muted); }
+.viz-log span { grid-area: 1 / 1; opacity: 0; }
 .viz-log .l1 { animation: log1 7s infinite; }
 .viz-log .l2 { animation: log2 7s infinite; color: var(--amber); }
 .viz-log .l3 { animation: log3 7s infinite; color: var(--accent-ink); }
@@ -432,6 +441,21 @@ h2 em { font-style: normal; color: var(--accent-ink); }
 @keyframes log2 { 0%, 25% { opacity: 0; } 28%, 53% { opacity: 1; } 56%, 100% { opacity: 0; } }
 @keyframes log3 { 0%, 55% { opacity: 0; } 58%, 96% { opacity: 1; } 100% { opacity: 0; } }
 
+/* phones: four side-by-side steps don't fit, so the flow runs top → bottom */
+@media (max-width: 480px) {
+  .flow { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 10px; width: 100%; max-width: 240px; margin-inline: auto; padding-left: 26px; }
+  .flow::before { left: 8px; right: auto; top: 12%; bottom: 12%; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--line-2) 0 6px, transparent 6px 12px); }
+  .node, .gate { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 9px 12px; text-align: left; }
+  .node-ic, .gate-ic { font-size: 1.05rem; }
+  .packet { left: 9px; top: 12.5%; animation-name: packetY; }
+}
+@keyframes packetY {
+  0%, 12% { top: 12.5%; opacity: 1; }
+  26%, 54% { top: 37.5%; }
+  68%, 78% { top: 62.5%; }
+  88%, 96% { top: 87.5%; opacity: 1; }
+  100% { top: 87.5%; opacity: 0; }
+}
 /* RAG funnel */
 .viz-q { color: var(--text); font-size: .86rem; }
 .funnel { display: grid; gap: 8px; justify-items: center; }
@@ -484,6 +508,20 @@ h2 em { font-style: normal; color: var(--accent-ink); }
 .sql-out .k { color: #6ea8ff; }
 .sql-out .s { color: #ff8a65; }
 .sql-out .n { color: #86a8ff; }
+
+/* phones — placed after the base panel rules above so these overrides win */
+@media (max-width: 540px) {
+  .viz { padding: 18px 14px; min-height: 0; }
+  .viz-vault { padding-inline: 10px; }
+  .lanes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .lane { padding-inline: 2px; }
+  .lane-lbl { text-align: center; }
+  /* wrap long SQL lines instead of hiding them behind a sideways scroll */
+  .sql-out { white-space: pre-wrap; overflow-wrap: anywhere; padding: 14px; min-height: 0; }
+}
+@media (max-width: 340px) {
+  .lane-lbl { font-size: .64rem; } /* smallest phones with large text: keep 3 lanes inside the panel */
+}
 
 /* ---------- Principles ---------- */
 .principles-wrap { background: var(--bg-2); border-block: 1px solid var(--line); }
@@ -585,4 +623,7 @@ kbd { font-family: var(--mono); font-size: .8rem; padding: 1px 7px; border-radiu
   .hl::before { transform: skew(-4deg); }
   .viz-log .l3 { opacity: 1; }
   .packet { left: 87%; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 480px) {
+  .packet { left: 9px; top: 87.5%; }
 }

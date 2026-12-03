@@ -334,6 +334,31 @@
         return p.replace(KW, '<span class="k">$1</span>').replace(/\b(\d+)\b/g, '<span class="n">$1</span>');
       }).join('');
     }
+    // Reserve the height of the tallest demo, so the card doesn't jump as queries cycle
+    // (on phones the lines wrap, so the height depends on screen width and text size).
+    function reserveHeight() {
+      var ghost = viz.cloneNode(true);
+      // replaces the clone's inline styles, including any min-height reserved earlier
+      ghost.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;width:' + viz.offsetWidth + 'px';
+      viz.parentElement.appendChild(ghost);
+      var gAsk = $('.sql-ask', ghost), gOut = $('.sql-out code', ghost), max = 0;
+      DEMOS.forEach(function (d) {
+        gAsk.textContent = d.q;
+        gOut.innerHTML = d.sql.map(hl).join('\n') + '\n';
+        max = Math.max(max, ghost.offsetHeight);
+      });
+      ghost.remove();
+      viz.style.minHeight = Math.ceil(max) + 'px';
+    }
+    var lastW = 0, rz;
+    function onResize() {
+      if (viz.offsetWidth === lastW) return; // ignore mobile URL-bar height changes
+      lastW = viz.offsetWidth;
+      reserveHeight();
+    }
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(onResize);
+    window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(onResize, 150); });
+
     var visible = false, looping = false;
     async function loop() {
       if (looping) return; looping = true;
